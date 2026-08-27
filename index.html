@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- IMPORTANT FOR MOBILE -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta name="theme-color" content="#f8f3ed">
+
+    <title>For My Dear Brothers ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- =========================================
+         GLITTER CANVAS
+    ========================================== -->
+
+    <canvas id="glitter"></canvas>
+
+
+    <!-- =========================================
+         MUSIC
+    ========================================== -->
+
+    <audio id="music" loop preload="auto">
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <button
+        id="musicButton"
+        class="music-button"
+        type="button"
+        aria-label="Toggle music"
+        onclick="toggleMusic()"
+    >
+        ♫
+    </button>
+
+
+    <!-- =========================================
+         1. OPENING
+    ========================================== -->
+
+    <section id="opening" class="screen opening-screen">
+
+        <div class="opening-content">
+
+            <div class="tiny-line"></div>
+
+            <p class="eyebrow">
+                A LITTLE SURPRISE
+            </p>
+
+            <h1>
+                For Two<br>
+                <span>Very Special</span><br>
+                Brothers ❤️
+            </h1>
+
+            <p class="opening-text">
+                Some of the most beautiful bonds<br class="desktop-break">
+                are the ones we grow up with.
+            </p>
+
+            <button
+                class="begin-button"
+                type="button"
+                onclick="beginExperience()"
+            >
+                <span>Begin</span>
+                <span>✦</span>
+            </button>
+
+            <p class="tap-text">
+                Tap to begin the surprise
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         2. INTRO
+    ========================================== -->
+
+    <section
+        id="intro"
+        class="screen intro-screen hidden"
+    >
+
+        <div class="intro-content">
+
+            <p class="eyebrow">
+                THIS ONE IS FOR YOU
+            </p>
+
+            <h2 class="intro-title">
+                Dear Brothers
+                <span>❤️</span>
+            </h2>
+
+            <p class="intro-message">
+                Before you read anything...
+            </p>
+
+            <p class="intro-message second">
+                I just want you to know<br>
+                how special you both are to me.
+            </p>
+
+            <div class="small-heart">
+                ♥
+            </div>
+
+            <button
+                class="continue-button"
+                type="button"
+                onclick="showPhoto()"
+            >
+                Continue
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         3. PHOTO
+    ========================================== -->
+
+    <section
+        id="photoSection"
+        class="screen photo-screen hidden"
+    >
+
+        <div class="photo-content">
+
+            <p class="eyebrow">
+                A LITTLE MEMORY
+            </p>
+
+            <div class="photo-wrapper">
+
+                <div class="photo-glow"></div>
+
+                <div class="photo-frame">
+
+                    <img
+                        src="Mv.jpeg"
+                        alt="Our special memory"
+                        loading="eager"
+                    >
+
+                </div>
+
+            </div>
+
+            <p class="photo-caption">
+                Two brothers • One beautiful bond • Forever💌
+            </p>
+
+            <button
+                class="continue-button"
+                type="button"
+                onclick="showEnvelope()"
+            >
+                There's something for you
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         4. ENVELOPE
+    ========================================== -->
+
+    <section
+        id="envelopeSection"
+        class="screen envelope-screen hidden"
+    >
+
+        <div class="envelope-content">
+
+            <p class="eyebrow">
+                A LETTER FROM YOUR SISTER
+            </p>
+
+            <h2>
+                Something I wanted<br>
+                <span>to tell you...</span>
+            </h2>
+
+
+            <div
+                class="envelope"
+                id="envelope"
+                role="button"
+                tabindex="0"
+                aria-label="Open letter"
+                onclick="openEnvelope()"
+                onkeydown="handleEnvelopeKey(event)"
+            >
+
+                <div class="envelope-back"></div>
+
+                <div class="letter-paper">
+
+                    <span>❤️</span>
+
+                    <p>
+                        For my<br>
+                        Dear Brothers
+                    </p>
+
+                </div>
+
+                <div class="envelope-front"></div>
+
+                <div class="envelope-flap"></div>
+
+            </div>
+
+
+            <button
+                id="openLetterButton"
+                class="continue-button"
+                type="button"
+                onclick="openEnvelope()"
+            >
+                Open My Letter 💌
+            </button>
+
+            <p class="envelope-hint">
+                Tap the envelope or the button
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         5. LETTER
+    ========================================== -->
+
+    <section
+        id="letterSection"
+        class="letter-screen hidden"
+    >
+
+        <div class="letter-card">
+
+            <div class="letter-header">
+
+                <span>RAKSHA BANDHAN</span>
+
+                <span>❤️</span>
+
+            </div>
+
+
+            <div class="letter-body">
+
+                <p class="dear">
+                    Dear Brothers ❤️
+                </p>
+
+                <h1>
+                    Happy Raksha Bandhan!
+                </h1>
+
+                <div class="ornament">
+                    ✦
+                </div>
+
+
+                <p>
+                    I feel so lucky to have both of you in my life.
+                    Thank you for all the laughter, the memories,
+                    and the love that we share.
+                </p>
+
+                <p>
+                    My only wish is that you both always stay together
+                    and support each other, no matter what happens in life.
+                    There may be times when you disagree or have little
+                    fights, but never let those moments come between
+                    your bond.
+                </p>
+
+                <p>
+                    At the end of the day, you have each other,
+                    and that's something truly special.
+                </p>
+
+                <p>
+                    Always stand by one another, celebrate each other's
+                    happiness, help each other through difficult times,
+                    and keep making beautiful memories together.
+                    A strong bond between brothers is one of life's
+                    greatest blessings.
+                </p>
+
+                <p>
+                    I pray that God blesses both of you with good health,
+                    happiness, success, and a future filled with love,
+                    peace, and countless smiles.
+                </p>
+
+                <p>
+                    May all your dreams come true, and may your bond
+                    grow stronger with each passing year.
+                </p>
+
+                <p>
+                    Take care of yourselves, keep smiling, and always
+                    remember that you are loved and appreciated.
+                </p>
+
+
+                <div class="letter-ending">
+
+                    <p class="happy">
+                        Happy Raksha Bandhan! ❤️
+                    </p>
+
+                    <p>
+                        Always cheering for both of you,
+                    </p>
+
+                    <p class="signature">
+                        ❤️ Roja 🌸
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="final-button"
+            type="button"
+            onclick="showFinalSurprise()"
+        >
+            One Last Surprise ✨
+        </button>
+
+    </section>
+
+
+    <!-- =========================================
+         6. FINAL SURPRISE
+    ========================================== -->
+
+    <section
+        id="finalSection"
+        class="final-screen hidden"
+    >
+
+        <div class="final-content">
+
+            <div class="final-glow-heart">
+                ♥
+            </div>
+
+            <p class="eyebrow">
+                ALWAYS REMEMBER
+            </p>
+
+            <h1>
+                No matter where<br class="desktop-break">
+                life takes you...
+            </h1>
+
+            <div class="gold-line"></div>
+
+            <p class="final-message">
+                You will always have each other.
+            </p>
+
+            <p class="final-message">
+                Stand by one another.<br>
+                Keep smiling.<br>
+                Keep making memories.
+            </p>
+
+            <div class="final-love">
+
+                <p>
+                    With all my love,
+                </p>
+
+                <strong>
+                    Roja ❤️
+                </strong>
+
+            </div>
+
+            <div class="final-rakhi">
+                Happy Raksha Bandhan 🪢
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
